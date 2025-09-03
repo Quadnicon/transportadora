@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Finalizar Dados de Entrega</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      padding: 30px;
+    }
+    .container {
+      max-width: 600px;
+      margin: auto;
+      background: white;
+      padding: 25px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+    h1 {
+      color: #003366;
+      margin-bottom: 10px;
+    }
+    label {
+      display: block;
+      margin-top: 15px;
+      font-weight: bold;
+    }
+    input, textarea {
+      width: 100%;
+      padding: 10px;
+      margin-top: 5px;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 14px;
+    }
+    button {
+      margin-top: 20px;
+      padding: 12px 20px;
+      background-color: #003366;
+      color: white;
+      border: none;
+      border-radius: 5px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #0055aa;
+    }
+    .mensagem {
+      margin-top: 20px;
+      font-weight: bold;
+      color: green;
+    }
+    .voltar {
+      margin-top: 30px;
+      text-align: center;
+    }
+    .voltar button {
+      background-color: #666;
+    }
+    .voltar button:hover {
+      background-color: #444;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <h1 id="tituloEstado">Finalizar Entrega</h1>
+  <p id="subtituloEstado">Estado selecionado: <strong id="estadoNome">...</strong></p>
+
+  <form id="formEntrega">
+    <label for="nome">Nome completo</label>
+    <input type="text" id="nome" name="nome" required>
+
+    <label for="endereco">Endereço</label>
+    <input type="text" id="endereco" name="endereco" required>
+
+    <label for="cep">CEP</label>
+    <input type="text" id="cep" name="cep" required pattern="\\d{5}-?\\d{3}" placeholder="00000-000">
+
+    <label for="telefone">Telefone</label>
+    <input type="tel" id="telefone" name="telefone" required placeholder="(XX) XXXXX-XXXX">
+
+    <label for="observacoes">Observações</label>
+    <textarea id="observacoes" name="observacoes" rows="4" placeholder="Informações adicionais..."></textarea>
+
+    <button type="submit">Confirmar Entrega</button>
+    <div class="mensagem" id="mensagemConfirmacao"></div>
+  </form>
+
+  <div class="voltar">
+    <button onclick="window.location.href='orcamento.html'">← Voltar para o Início</button>
+  </div>
+</div>
+
+<script>
+  const params = new URLSearchParams(window.location.search);
+  const estado = params.get("nome");
+
+  const estadoNome = document.getElementById("estadoNome");
+  const tituloEstado = document.getElementById("tituloEstado");
+
+  if (estado) {
+    estadoNome.textContent = estado;
+    tituloEstado.textContent = `Entrega para ${estado}`;
+  } else {
+    estadoNome.textContent = "Não especificado";
+    tituloEstado.textContent = "Estado não informado";
+  }
+
+  const form = document.getElementById("formEntrega");
+  const mensagem = document.getElementById("mensagemConfirmacao");
+
+  form.addEventListener("submit", function(event) {
+    event.preventDefault();
+
+    mensagem.textContent = "Dados de entrega confirmados com sucesso!";
+    form.reset();
+  });
+</script>
+
+</body>
+</html>

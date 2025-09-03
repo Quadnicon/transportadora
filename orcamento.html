@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Mapa de Atuação - Viatex</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+    }
+    #map {
+      height: 100vh;
+      width: 100%;
+    }
+    #estadoSelecionado {
+      position: absolute;
+      top: 20px;
+      left: 20px;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 10px 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.2);
+      font-weight: bold;
+      z-index: 1000;
+    }
+    #botaoVoltar {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      background-color: #003366;
+      color: white;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      z-index: 1000;
+      box-shadow: 0 0 8px rgba(0,0,0,0.2);
+    }
+    #botaoVoltar:hover {
+      background-color: #0055aa;
+    }
+  </style>
+</head>
+<body>
+
+<div id="estadoSelecionado">Nenhum estado selecionado</div>
+<div id="map"></div>
+<button id="botaoVoltar" onclick="window.location.href='index.html'">← Voltar para o Início</button>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+  const boundsBrasil = L.latLngBounds(
+    L.latLng(-34.0, -74.0),
+    L.latLng(5.0, -30.0)
+  );
+
+  const map = L.map('map', {
+    maxBounds: boundsBrasil,
+    maxBoundsViscosity: 1.0,
+    minZoom: 4,
+    maxZoom: 10
+  }).setView([-15.78, -47.93], 4);
+
+  L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    attribution: '© OpenStreetMap'
+  }).addTo(map);
+
+  const estadoSelecionado = document.getElementById('estadoSelecionado');
+
+  const estados = [
+    { nome: "Acre", lat: -9.02, lon: -70.81 },
+    { nome: "Alagoas", lat: -9.57, lon: -36.78 },
+    { nome: "Amapá", lat: 1.41, lon: -51.77 },
+    { nome: "Amazonas", lat: -3.07, lon: -61.66 },
+    { nome: "Bahia", lat: -12.96, lon: -38.51 },
+    { nome: "Ceará", lat: -3.71, lon: -38.54 },
+    { nome: "Distrito Federal", lat: -15.78, lon: -47.93 },
+    { nome: "Espírito Santo", lat: -20.32, lon: -40.34 },
+    { nome: "Goiás", lat: -16.64, lon: -49.31 },
+    { nome: "Maranhão", lat: -2.53, lon: -44.30 },
+    { nome: "Mato Grosso", lat: -12.64, lon: -55.42 },
+    { nome: "Mato Grosso do Sul", lat: -20.51, lon: -54.54 },
+    { nome: "Minas Gerais", lat: -19.92, lon: -43.94 },
+    { nome: "Pará", lat: -1.45, lon: -48.48 },
+    { nome: "Paraíba", lat: -7.12, lon: -34.88 },
+    { nome: "Paraná", lat: -25.42, lon: -49.27 },
+    { nome: "Pernambuco", lat: -8.05, lon: -34.88 },
+    { nome: "Piauí", lat: -5.09, lon: -42.80 },
+    { nome: "Rio de Janeiro", lat: -22.91, lon: -43.17 },
+    { nome: "Rio Grande do Norte", lat: -5.79, lon: -35.20 },
+    { nome: "Rio Grande do Sul", lat: -30.03, lon: -51.23 },
+    { nome: "Rondônia", lat: -11.22, lon: -62.80 },
+    { nome: "Roraima", lat: 2.82, lon: -60.67 },
+    { nome: "Santa Catarina", lat: -27.59, lon: -48.55 },
+    { nome: "São Paulo", lat: -23.55, lon: -46.63 },
+    { nome: "Sergipe", lat: -10.91, lon: -37.07 },
+    { nome: "Tocantins", lat: -10.25, lon: -48.32 }
+  ];
+
+  let marcadorSelecionado = null;
+
+  estados.forEach(e => {
+    const marker = L.circleMarker([e.lat, e.lon], {
+      radius: 10,
+      color: "#003366",
+      fillColor: "#3399ff",
+      fillOpacity: 0.8
+    }).addTo(map);
+
+    marker.on('click', () => {
+      if (marcadorSelecionado) {
+        marcadorSelecionado.setStyle({
+          color: "#003366",
+          fillColor: "#3399ff"
+        });
+      }
+
+      marker.setStyle({
+        color: "#f90",
+        fillColor: "#f90"
+      });
+
+      estadoSelecionado.textContent = `Estado selecionado: ${e.nome}`;
+      marcadorSelecionado = marker;
+
+      window.location.href = `estado.html?nome=${encodeURIComponent(e.nome)}`;
+    });
+  });
+</script>
+
+</body>
+</html>
